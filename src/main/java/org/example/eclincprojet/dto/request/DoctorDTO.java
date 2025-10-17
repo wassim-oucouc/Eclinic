@@ -9,8 +9,6 @@ public class DoctorDTO extends UserDTO {
 
     private String matricule;
     private String title;
-    @ManyToOne
-    @JoinColumn(name = "specialite_id")
     private SpécialitéDTO specialiteDTO;
 
     public String getMatricule() {

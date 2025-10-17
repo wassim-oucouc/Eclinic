@@ -49,7 +49,7 @@ public class AdminServlet extends HttpServlet {
         this.userService = new UserService();
     }
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+   protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String path = req.getPathInfo();
         String action = req.getParameter("action");
         String paramPath = req.getParameter("type");
@@ -103,7 +103,6 @@ public class AdminServlet extends HttpServlet {
         }
 
     }
-
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
         {

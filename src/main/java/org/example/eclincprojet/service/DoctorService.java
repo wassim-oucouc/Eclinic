@@ -29,6 +29,11 @@ public class DoctorService {
         return DoctorMapper.toDTOResponse(doctor);
     }
 
+    public Doctor getDoctorEntityById(int id)
+    {
+        return doctorRepository.getDoctorById(id);
+    }
+
     public List<DoctorDtoResponse> getAllDoctors() {
         return doctorRepository.getAllDoctors()
                 .stream()

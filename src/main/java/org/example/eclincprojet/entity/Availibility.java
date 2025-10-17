@@ -10,30 +10,52 @@ public class Availibility {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
-    private enum jour{};
-    private Time heureDebutFin;
-    private enum status{};
+    public enum Jour {
+        LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE
+    }
+
+    public Jour getJour() {
+        return jour;
+    }
+
+    public void setJour(Jour jour) {
+        this.jour = jour;
+    }
+
+    private Jour jour;
+    private Time heureDebut;
+    private Time heureFin;
+    private enum status{ACTIF,INACTIF};
     private Boolean validité;
+    @ManyToOne
+    @JoinColumn(name = "doctor_id")
+    private Doctor doctor;
 
-    public Time getHeureDebutFin() {
-        return heureDebutFin;
-    }
 
-    public void setHeureDebutFin(Time heureDebutFin) {
-        this.heureDebutFin = heureDebutFin;
-    }
 
     public Boolean getValidité() {
         return validité;
     }
 
+    public Time getHeureDebut() {
+        return heureDebut;
+    }
+
+    public void setHeureDebut(Time heureDebut) {
+        this.heureDebut = heureDebut;
+    }
+
+    public Time getHeureFin() {
+        return heureFin;
+    }
+
+    public void setHeureFin(Time heureFin) {
+        this.heureFin = heureFin;
+    }
+
     public void setValidité(Boolean validité) {
         this.validité = validité;
     }
-
-    @ManyToOne
-    @JoinColumn(name = "doctor_id")
-    private Doctor doctor;
 
     public Doctor getDoctor() {
         return doctor;

@@ -18,6 +18,8 @@ public class  JPAUtil {
 
     public static void close()
     {
-        em.close();
+        if(em.isOpen()) {
+            em.close();
+        }
     }
 }

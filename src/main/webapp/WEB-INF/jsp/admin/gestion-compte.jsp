@@ -11,7 +11,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Les styles sont identiques à ceux fournis précédemment */
         * {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
@@ -118,13 +117,6 @@
             transform: translateX(4px);
         }
 
-        .line-clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
         .premium-shadow {
             box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
         }
@@ -141,6 +133,7 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
+            border-bottom: 2px solid transparent;
         }
 
         .tab.active {
@@ -154,6 +147,79 @@
 
         .tab-content.active {
             display: block;
+        }
+
+        /* Added modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.875rem;
         }
     </style>
 </head>
@@ -251,12 +317,10 @@
             </a>
         </div>
     </nav>
-
 </aside>
 
 <!-- Main Content -->
 <main class="ml-72 p-8">
-    <!-- Le reste du contenu comme précédemment -->
     <header class="mb-8 animate-slide-up">
         <div class="flex items-center justify-between">
             <div>
@@ -268,16 +332,15 @@
 
     <!-- Messages de succès et d'erreur -->
     <c:if test="${param.success == 'created'}">
-    <div class="bg-teal-50 border-l-4 border-teal-500 p-4 mb-4 rounded-r-lg animate-fade-in">
-        <div class="flex items-center">
-            <svg class="w-5 h-5 text-teal-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-            </svg>
-            <span>Compte créé avec succès!</span>
+        <div class="bg-teal-50 border-l-4 border-teal-500 p-4 mb-4 rounded-r-lg animate-fade-in">
+            <div class="flex items-center">
+                <svg class="w-5 h-5 text-teal-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-teal-800 font-medium">Compte créé avec succès!</span>
+            </div>
         </div>
-    </div>
     </c:if>
-    <!-- Ajoutez les autres messages si nécessaire -->
 
     <!-- Section de création de comptes -->
     <div class="glass-effect rounded-2xl border border-slate-200/60 p-6 mb-8 animate-fade-in premium-shadow">
@@ -285,29 +348,35 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <a href="${pageContext.request.contextPath}/admin/accounts?action=createForm&type=PATIENT" class="card-hover glass-effect rounded-2xl p-6 text-center premium-shadow">
                 <div class="flex flex-col items-center">
-                    <svg class="w-12 h-12 text-teal-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                    <h3 class="text-xl font-bold text-slate-900">Patient</h3>
-                    <p class="text-slate-600">Créer un compte patient</p>
+                    <div class="w-16 h-16 premium-gradient rounded-2xl flex items-center justify-center mb-4 premium-shadow">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Patient</h3>
+                    <p class="text-slate-600 text-sm">Créer un compte patient</p>
                 </div>
             </a>
             <a href="${pageContext.request.contextPath}/admin/accounts?action=createForm&type=DOCTOR" class="card-hover glass-effect rounded-2xl p-6 text-center premium-shadow">
                 <div class="flex flex-col items-center">
-                    <svg class="w-12 h-12 text-cyan-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                    </svg>
-                    <h3 class="text-xl font-bold text-slate-900">Docteur</h3>
-                    <p class="text-slate-600">Créer un compte docteur</p>
+                    <div class="w-16 h-16 premium-gradient rounded-2xl flex items-center justify-center mb-4 premium-shadow">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Docteur</h3>
+                    <p class="text-slate-600 text-sm">Créer un compte docteur</p>
                 </div>
             </a>
             <a href="${pageContext.request.contextPath}/admin/accounts?action=createForm&type=STAFF" class="card-hover glass-effect rounded-2xl p-6 text-center premium-shadow">
                 <div class="flex flex-col items-center">
-                    <svg class="w-12 h-12 text-teal-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m-4.732 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                    <h3 class="text-xl font-bold text-slate-900">Staff</h3>
-                    <p class="text-slate-600">Créer un compte staff</p>
+                    <div class="w-16 h-16 premium-gradient rounded-2xl flex items-center justify-center mb-4 premium-shadow">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Staff</h3>
+                    <p class="text-slate-600 text-sm">Créer un compte staff</p>
                 </div>
             </a>
         </div>
@@ -318,116 +387,232 @@
         <div class="flex items-center justify-between mb-6">
             <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Liste des Comptes</h2>
         </div>
-        <div class="flex gap-4 mb-6">
-            <button class="tab active" onclick="showTab('patients')">Patients</button>
-            <button class="tab" onclick="showTab('doctors')">Docteurs</button>
-            <button class="tab" onclick="showTab('staff')">Staff</button>
+
+        <!-- Restructured tabs with better styling -->
+        <div class="flex gap-2 mb-6 border-b border-slate-200">
+            <button class="tab active" onclick="showTab('patients')">
+                <svg class="w-4 h-4 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                Patients
+            </button>
+            <button class="tab" onclick="showTab('doctors')">
+                <svg class="w-4 h-4 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Docteurs
+            </button>
+            <button class="tab" onclick="showTab('staff')">
+                <svg class="w-4 h-4 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                Staff
+            </button>
         </div>
 
+        <!-- Patients Tab with improved table structure -->
         <div id="patients" class="tab-content active">
+            <div class="overflow-x-auto">
                 <table class="w-full">
                     <thead>
-                    <tr class="border-b border-slate-200">
-                        <th class="text-left py-4 px-4">Nom</th>
-                        <th class="text-left py-4 px-4">Email</th>
-                        <th class="text-left py-4 px-4">CIN</th>
-                        <th class="text-left py-4 px-4">Téléphone</th>
-                        <th class="text-left py-4 px-4">Status</th>
-                        <th class="text-center py-4 px-4">Actions</th>
+                    <tr class="border-b-2 border-slate-200">
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Nom</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Email</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">CIN</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Téléphone</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Status</th>
+                        <th class="text-center py-4 px-4 font-bold text-slate-700">Actions</th>
                     </tr>
                     </thead>
                     <tbody>
                     <c:forEach items="${patients}" var="patient">
                         <tr class="row-hover border-b border-slate-100">
-                            <td class="py-4 px-4">${patient.nom}</td>
-                            <td class="py-4 px-4">${patient.email}</td>
-                            <td class="py-4 px-4">${patient.cin}</td>
-                            <td class="py-4 px-4">${patient.telephone}</td>
+                            <td class="py-4 px-4 font-medium text-slate-800">${patient.nom}</td>
+                            <td class="py-4 px-4 text-slate-600">${patient.email}</td>
+                            <td class="py-4 px-4 text-slate-600">${patient.cin}</td>
+                            <td class="py-4 px-4 text-slate-600">${patient.telephone}</td>
                             <td class="py-4 px-4">
-                                <span class="${patient.actif ? 'bg-teal-100 text-teal-800' : 'bg-red-100 text-red-800'} px-2 py-1 rounded-full text-sm">${patient.actif ? 'Actif' : 'Inactif'}</span>
+                                <span class="${patient.actif ? 'bg-teal-100 text-teal-800' : 'bg-red-100 text-red-800'} px-3 py-1 rounded-full text-sm font-semibold">
+                                        ${patient.actif ? 'Actif' : 'Inactif'}
+                                </span>
                             </td>
-                            <td class="py-4 px-4 text-center">
-                                <a href="${pageContext.request.contextPath}/admin/accounts?action=editRoleForm&type=PATIENT&id=${patient.id}" class="text-teal-600 hover:text-teal-800">Edit</a>
-                                <a href="${pageContext.request.contextPath}/admin/accounts?action=toggleStatus&type=PATIENT&id=${patient.id}" class="text-cyan-600 hover:text-cyan-800">Toggle</a>
-                                <a href="${pageContext.request.contextPath}/admin/accounts?action=delete&type=PATIENT&id=${patient.id}" class="text-red-600 hover:text-red-800" onclick="return confirm('Confirmer la suppression?')">Delete</a>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center justify-center gap-2">
+                                    <button onclick="openUpdateModal('patient', ${patient.id})" class="btn btn-primary btn-sm">
+                                        <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                        </svg>
+                                        Modifier
+                                    </button>
+                                    <button onclick="confirmDelete('PATIENT', ${patient.id})" class="btn btn-danger btn-sm">
+                                        <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                        Supprimer
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     </c:forEach>
                     </tbody>
                 </table>
+            </div>
         </div>
 
+        <!-- Doctors Tab with improved table structure and consistent actions -->
         <div id="doctors" class="tab-content">
-                    <table class="w-full">
-                        <thead>
-                        <tr class="border-b border-slate-200">
-                            <th class="text-left py-4 px-4">Prénom</th>
-                            <th class="text-left py-4 px-4">Nom</th>
-                            <th class="text-left py-4 px-4">Email</th>
-                            <th class="text-left py-4 px-4">Matricule</th>
-                            <th class="text-left py-4 px-4">Titre</th>
-                            <th class="text-left py-4 px-4">Spécialité</th>
-                            <th class="text-left py-4 px-4">Status</th>
-                            <th class="text-center py-4 px-4">Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <c:forEach items="${doctors}" var="doctor">
-                            <tr class="row-hover border-b border-slate-100">
-                                <td class="py-4 px-4">${doctor.prenom}</td>
-                                <td class="py-4 px-4">${doctor.nom}</td>
-                                <td class="py-4 px-4">${doctor.email}</td>
-                                <td class="py-4 px-4">${doctor.matricule}</td>
-                                <td class="py-4 px-4">${doctor.title}</td>
-                                <td class="py-4 px-4">${doctor.specialite != null ? doctor.getSpecialite().nom : 'N/A'}</td>
-                                <td class="py-4 px-4">
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                    <tr class="border-b-2 border-slate-200">
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Prénom</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Nom</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Email</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Matricule</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Titre</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Spécialité</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Status</th>
+                        <th class="text-center py-4 px-4 font-bold text-slate-700">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <c:forEach items="${doctors}" var="doctor">
+                        <tr class="row-hover border-b border-slate-100">
+                            <td class="py-4 px-4">${doctor.prenom}</td>
+                            <td class="py-4 px-4">${doctor.nom}</td>
+                            <td class="py-4 px-4">${doctor.email}</td>
+                            <td class="py-4 px-4">${doctor.matricule}</td>
+                            <td class="py-4 px-4">${doctor.title}</td>
+                            <td class="py-4 px-4">${doctor.getSpecialite() != null ? doctor.getSpecialite().nom : 'N/A'}</td>
+                            <td class="py-4 px-4">
                                 <span class="${doctor.actif ? 'bg-teal-100 text-teal-800' : 'bg-red-100 text-red-800'} px-2 py-1 rounded-full text-sm">
                                         ${doctor.actif ? 'Actif' : 'Inactif'}
                                 </span>
-                                </td>
-                                <td class="py-4 px-4 text-center">
-                                    <a href="/admin/accounts?action=delete&type=DOCTOR&id=${doctor.id}" class="text-red-600 hover:text-red-800" onclick="return confirm('Confirmer la suppression?')">Delete</a>
-                                </td>
-                            </tr>
-                        </c:forEach>
-                        </tbody>
-                    </table>
+                            </td>
+                            <td class="py-4 px-4 text-center">
+                                <button onclick="openUpdateModal('doctor', ${doctor.id})" class="text-teal-600 hover:text-teal-800 font-medium mr-2">Modifier</button>
+                                <a href="/admin/accounts?action=delete&type=DOCTOR&id=${doctor.id}" class="text-red-600 hover:text-red-800 font-medium" onclick="return confirm('Confirmer la suppression?')">Supprimer</a>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
+        <!-- Staff Tab with improved table structure and consistent actions -->
         <div id="staff" class="tab-content">
-                    <table class="w-full">
-                        <thead>
-                        <tr class="border-b border-slate-200">
-                            <th class="text-left py-4 px-4">Prénom</th>
-                            <th class="text-left py-4 px-4">Nom</th>
-                            <th class="text-left py-4 px-4">Email</th>
-                            <th class="text-left py-4 px-4">Rôle</th>
-                            <th class="text-left py-4 px-4">Status</th>
-                            <th class="text-center py-4 px-4">Actions</th>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                    <tr class="border-b-2 border-slate-200">
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Nom</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Email</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Rôle</th>
+                        <th class="text-left py-4 px-4 font-bold text-slate-700">Status</th>
+                        <th class="text-center py-4 px-4 font-bold text-slate-700">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <c:forEach items="${staff}" var="staffMember">
+                        <tr class="row-hover border-b border-slate-100">
+                            <td class="py-4 px-4">${staffMember.nom}</td>
+                            <td class="py-4 px-4">${staffMember.email}</td>
+                            <td class="py-4 px-4">Staff</td>
+                            <td class="py-4 px-4">
+                                <span class="${staffMember.actif ? 'bg-teal-100 text-teal-800' : 'bg-red-100 text-red-800'} px-2 py-1 rounded-full text-sm">${staffMember.actif ? 'Actif' : 'Inactif'}</span>
+                            </td>
+                            <td class="py-4 px-4 text-center">
+                                <a href="${pageContext.request.contextPath}/admin/accounts?action=editRoleForm&type=STAFF&id=${staffMember.id}" class="text-teal-600 hover:text-teal-800 font-medium mr-2">Edit</a>
+                                <a href="${pageContext.request.contextPath}/admin/accounts?action=toggleStatus&type=STAFF&id=${staffMember.id}" class="text-cyan-600 hover:text-cyan-800 font-medium mr-2">Toggle</a>
+                                <a href="${pageContext.request.contextPath}/admin/accounts?action=delete&type=STAFF&id=${staffMember.id}" class="text-red-600 hover:text-red-800 font-medium" onclick="return confirm('Confirmer la suppression?')">Delete</a>
+                            </td>
                         </tr>
-                        </thead>
-                        <tbody>
-                        <c:forEach items="${staff}" var="staffMember">
-                            <tr class="row-hover border-b border-slate-100">
-                                <td class="py-4 px-4">${staffMember.nom}</td>
-                                <td class="py-4 px-4">${staffMember.email}</td>
-                                <td class="py-4 px-4">Staff</td>
-                                <td class="py-4 px-4">
-                                    <span class="${staffMember.actif ? 'bg-teal-100 text-teal-800' : 'bg-red-100 text-red-800'} px-2 py-1 rounded-full text-sm">${staffMember.actif ? 'Actif' : 'Inactif'}</span>
-                                </td>
-                                <td class="py-4 px-4 text-center">
-                                    <a href="${pageContext.request.contextPath}/admin/accounts?action=editRoleForm&type=STAFF&id=${staffMember.id}" class="text-teal-600 hover:text-teal-800">Edit</a>
-                                    <a href="${pageContext.request.contextPath}/admin/accounts?action=toggleStatus&type=STAFF&id=${staffMember.id}" class="text-cyan-600 hover:text-cyan-800">Toggle</a>
-                                    <a href="${pageContext.request.contextPath}/admin/accounts?action=delete&type=STAFF&id=${staffMember.id}" class="text-red-600 hover:text-red-800" onclick="return confirm('Confirmer la suppression?')">Delete</a>
-                                </td>
-                            </tr>
-                        </c:forEach>
-                        </tbody>
-                    </table>
+                    </c:forEach>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-    </div>
 </main>
+
+<!-- Added Update Modal for editing accounts -->
+<div id="updateModal" class="modal">
+    <div class="modal-content">
+        <div class="p-6 border-b border-slate-200">
+            <div class="flex items-center justify-between">
+                <h3 class="text-2xl font-bold text-slate-900">Modifier le Compte</h3>
+                <button onclick="closeModal('updateModal')" class="text-slate-400 hover:text-slate-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="p-6">
+            <form id="updateForm" method="post" action="${pageContext.request.contextPath}/admin/accounts">
+                <input type="hidden" name="action" value="update">
+                <input type="hidden" name="type" id="updateType">
+                <input type="hidden" name="id" id="updateId">
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Nom</label>
+                        <input type="text" name="nom" id="updateNom" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Email</label>
+                        <input type="email" name="email" id="updateEmail" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent" required>
+                    </div>
+
+                    <div id="updateExtraFields"></div>
+                </div>
+
+                <div class="flex gap-3 mt-6">
+                    <button type="submit" class="btn btn-primary flex-1">
+                        Enregistrer les modifications
+                    </button>
+                    <button type="button" onclick="closeModal('updateModal')" class="btn btn-secondary">
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Added Delete Confirmation Modal -->
+<div id="deleteModal" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+        <div class="p-6">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Confirmer la suppression</h3>
+                <p class="text-slate-600">Êtes-vous sûr de vouloir supprimer ce compte ? Cette action est irréversible.</p>
+            </div>
+
+            <form id="deleteForm" method="post" action="${pageContext.request.contextPath}/admin/accounts">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="type" id="deleteType">
+                <input type="hidden" name="id" id="deleteId">
+
+                <div class="flex gap-3">
+                    <button type="submit" class="btn btn-danger flex-1">
+                        Oui, supprimer
+                    </button>
+                    <button type="button" onclick="closeModal('deleteModal')" class="btn btn-secondary flex-1">
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 <script>
     function showTab(tabName) {
@@ -435,6 +620,35 @@
         document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
         document.getElementById(tabName).classList.add('active');
         event.target.classList.add('active');
+    }
+
+    function openUpdateModal(type, id) {
+        const modal = document.getElementById('updateModal');
+        document.getElementById('updateType').value = type.toUpperCase();
+        document.getElementById('updateId').value = id;
+
+        // You would typically fetch the current data via AJAX here
+        // For now, this is a placeholder structure
+
+        modal.classList.add('active');
+    }
+
+    function confirmDelete(type, id) {
+        const modal = document.getElementById('deleteModal');
+        document.getElementById('deleteType').value = type;
+        document.getElementById('deleteId').value = id;
+        modal.classList.add('active');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('active');
+        }
     }
 </script>
 </body>

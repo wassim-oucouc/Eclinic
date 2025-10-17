@@ -65,7 +65,7 @@ public class AuthServlet extends HttpServlet {
                     resp.sendRedirect("/staff/dashboard");
                     break;
                 case "DOCTOR":
-                    resp.sendRedirect("/doctor/dashboard");
+                    resp.sendRedirect("/doctor/availability");
                     break;
                 default:
                     resp.sendRedirect("/auth");
