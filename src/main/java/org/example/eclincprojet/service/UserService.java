@@ -37,6 +37,11 @@ public class UserService {
         return UserMapper.dtoResponse(user);
     }
 
+    public Users findUserEntityById(int id)
+    {
+        return userRepository.findUserById(id);
+    }
+
     public List<UserDtoResponse> findAllUsers() {
         return userRepository.findAllUsers()
                 .stream()

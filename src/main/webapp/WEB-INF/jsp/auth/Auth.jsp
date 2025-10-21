@@ -116,6 +116,13 @@
         </div>
         <% session.removeAttribute("successMessage"); %> <!-- clear after displaying -->
         <% } %>
+        <% String error = (String) session.getAttribute("error"); %>
+        <% if (error != null) { %>
+        <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-4">
+          <%= error %>
+        </div>
+        <% session.removeAttribute("error"); %>
+        <% } %>
         <form action = "${pageContext.request.contextPath}/auth?action=login" id="loginForm" method="POST" class="space-y-6">
           <div>
             <h2 class="text-3xl font-bold text-gray-800 mb-2">Bienvenue</h2>

@@ -5,24 +5,19 @@ import java.sql.Time;
 
 public class AvailibilityDTO {
     private int id;
-    public enum Jour {
-        LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE
-    }
-
-    public Jour getJour() {
-        return jour;
-    }
-
-    public void setJour(Jour jour) {
-        this.jour = jour;
-    }
-
-    private Jour jour;
+    private String jour;
     private Time heureDebut;
     private Time heureFin;
     private Boolean validité;
     private DoctorDTO doctorDTO;
 
+    public String getJour() {
+        return jour;
+    }
+
+    public void setJour(String jour) {
+        this.jour = jour;
+    }
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

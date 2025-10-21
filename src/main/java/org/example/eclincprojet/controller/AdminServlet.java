@@ -110,6 +110,7 @@ public class AdminServlet extends HttpServlet {
             String paramPath = req.getParameter("type");
 
 
+
             if("AddDepartment".equals(action))
           {
               resp.getWriter().write("hello");
@@ -143,6 +144,8 @@ public class AdminServlet extends HttpServlet {
           {
               this.addStaff(req,resp);
           }
+
+
 
 
     }
@@ -314,6 +317,9 @@ public class AdminServlet extends HttpServlet {
         this.departmentService.updateDepartment(departmentDTO);
 
         resp.sendRedirect("/admin/department");
+
+
+        System.out.println("test");
 
 
 

@@ -7,6 +7,7 @@ import org.example.eclincprojet.config.JPAUtil;
 import org.example.eclincprojet.entity.Availibility;
 import org.example.eclincprojet.repository.AvailibilityRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AvailibilityRepositoryImpl implements AvailibilityRepository {
@@ -64,6 +65,31 @@ public class AvailibilityRepositoryImpl implements AvailibilityRepository {
         }
     }
 
+    public Availibility findAvailibilityById(int id)
+    {
+        EntityManager em = JPAUtil.getEntityManager();
+        try
+        {
+            Availibility availibility = em.find(Availibility.class,id);
+            return availibility;
+        } finally {
+            em.close();
+        }
+    }
+    @Override
+    public List<Availibility> getAvailableDaysByDoctorId(int doctorId) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            TypedQuery<Availibility> query = em.createQuery(
+                    "SELECT a FROM Availibility a WHERE a.doctor.id = :doctorId",
+                    Availibility.class
+            );
+            query.setParameter("doctorId", doctorId);
+            return query.getResultList();
+        } finally {
+            em.close();
+        }
+    }
     @Override
     public List<Availibility> getAllAvailibilities() {
         EntityManager em = JPAUtil.getEntityManager();
@@ -72,6 +98,26 @@ public class AvailibilityRepositoryImpl implements AvailibilityRepository {
                     em.createQuery("SELECT a FROM Availibility a", Availibility.class);
             return query.getResultList();
         } finally {
+            em.close();
+        }
+    }
+
+    public List<Availibility> getAvailabilityByDoctorAndDay(int doctorId,String jour)
+    {
+        EntityManager em = JPAUtil.getEntityManager();
+        try
+        {
+            TypedQuery<Availibility> query = em.createQuery(
+                    "SELECT a FROM Availibility a WHERE a.doctor.id = :doctorId AND a.jour = :jour",
+                    Availibility.class
+            );
+            query.setParameter("doctorId",doctorId);
+
+            query.setParameter("jour",jour);
+
+            return query.getResultList();
+        }
+        finally {
             em.close();
         }
     }

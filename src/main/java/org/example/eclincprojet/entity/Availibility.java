@@ -10,21 +10,18 @@ public class Availibility {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
-    public enum Jour {
-        LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE
-    }
+    private String jour;
+    private Time heureDebut;
+    private Time heureFin;
 
-    public Jour getJour() {
+    public String getJour() {
         return jour;
     }
 
-    public void setJour(Jour jour) {
+    public void setJour(String jour) {
         this.jour = jour;
     }
 
-    private Jour jour;
-    private Time heureDebut;
-    private Time heureFin;
     private enum status{ACTIF,INACTIF};
     private Boolean validité;
     @ManyToOne

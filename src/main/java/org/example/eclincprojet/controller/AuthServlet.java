@@ -38,28 +38,26 @@ public class AuthServlet extends HttpServlet {
 
 
     protected void login(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String email = req.getParameter("email").trim().toLowerCase();;
+        String email = req.getParameter("email").trim().toLowerCase();
         String password = req.getParameter("password").trim();
-        Boolean check = this.authService.checkEmailAndPassword(email,password);
-        resp.getWriter().write(String.valueOf(check));
-        if(check)
-        {
+
+        boolean check = this.authService.checkEmailAndPassword(email, password);
+
+        if (check) {
             UserDtoResponse userDtoResponse = this.authService.getUserByEmail(email);
-            HttpSession session =  req.getSession();
-            session.setAttribute("id",userDtoResponse.getId());
-            session.setAttribute("prenom",userDtoResponse.getPrenom());
-            session.setAttribute("nom",userDtoResponse.getNom());
-            session.setAttribute("email",userDtoResponse.getEmail());
-            session.setAttribute("role",userDtoResponse.getRole());
+            HttpSession session = req.getSession();
+            session.setAttribute("id", userDtoResponse.getId());
+            session.setAttribute("prenom", userDtoResponse.getPrenom());
+            session.setAttribute("nom", userDtoResponse.getNom());
+            session.setAttribute("email", userDtoResponse.getEmail());
+            session.setAttribute("role", userDtoResponse.getRole());
 
-
-            switch(userDtoResponse.getRole().name())
-            {
+            switch (userDtoResponse.getRole().name()) {
                 case "ADMIN":
                     resp.sendRedirect("/admin/dashboard");
                     break;
                 case "PATIENT":
-                    resp.sendRedirect("/patient/dashboard");
+                    resp.sendRedirect("/patient/docteurs");
                     break;
                 case "STAFF":
                     resp.sendRedirect("/staff/dashboard");
@@ -70,18 +68,16 @@ public class AuthServlet extends HttpServlet {
                 default:
                     resp.sendRedirect("/auth");
                     break;
-
-
-                            }
+            }
+        } else {
+            HttpSession session = req.getSession();
+            session.setAttribute("error", "Email ou mot de passe incorrect.");
+            resp.sendRedirect(req.getContextPath() + "/auth");
         }
-        else
-        {
-            resp.getWriter().write("hello");
-        }
-
     }
 
-@Override
+
+    @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
         String path = req.getParameter("action");

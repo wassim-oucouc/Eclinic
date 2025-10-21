@@ -31,7 +31,6 @@ public class DoctorMapper {
         return doctor;
     }
 
-    // Convertit une entité Doctor en réponse DTO (pour renvoyer au client)
     public static DoctorDtoResponse toDTOResponse(Doctor doctor) {
         if (doctor == null) {
             return null;

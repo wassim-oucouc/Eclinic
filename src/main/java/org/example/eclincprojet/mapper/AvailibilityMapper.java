@@ -16,6 +16,7 @@ public class AvailibilityMapper {
         availibility.setId(dto.getId());
         availibility.setHeureDebut(dto.getHeureDebut());
         availibility.setHeureFin(dto.getHeureFin());
+        availibility.setJour(dto.getJour());
         availibility.setValidité(dto.getValidité());
         availibility.setDoctor(DoctorMapper.toEntity(dto.getDoctorDTO()));
 
@@ -30,6 +31,7 @@ public class AvailibilityMapper {
         dto.setId(availibility.getId());
         dto.setHeureDebut(availibility.getHeureDebut());
         dto.setHeureFin(availibility.getHeureFin());
+        dto.setJour(availibility.getJour());
         dto.setValidité(availibility.getValidité());
         dto.setDoctorDtoResponse(DoctorMapper.toDTOResponse(availibility.getDoctor()));
 

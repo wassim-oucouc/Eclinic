@@ -14,11 +14,28 @@ public class Appointment {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private Date date;
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+
+    public Time getHeure() {
+        return heure;
+    }
+
+    public void setHeure(Time heure) {
+        this.heure = heure;
+    }
+
     private Time heure;
     private enum status{};
     @ManyToOne
     @JoinColumn(name = "patient_id")
-    private Patient patient;
+    private Users patient;
     @ManyToOne
     @JoinColumn(name = "doctor_id")
     private Doctor doctor;
@@ -33,11 +50,11 @@ public class Appointment {
     }
 
 
-    public Patient getPatient() {
+    public Users getPatient() {
         return patient;
     }
 
-    public void setPatient(Patient patient) {
+    public void setPatient(Users patient) {
         this.patient = patient;
     }
 

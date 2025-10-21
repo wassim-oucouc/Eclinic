@@ -4,22 +4,22 @@ import java.sql.Time;
 
 public class AvailibilityDtoResponse {
     private int id;
-    public enum Jour {
-        LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI, SAMEDI, DIMANCHE
+    private String jour;
+
+    public String getJour() {
+        return jour;
     }
-    private Jour jour;
+
+    public void setJour(String jour) {
+        this.jour = jour;
+    }
+
     private Time heureDebut;
     private Time heureFin;
     private Boolean validité;
     private DoctorDtoResponse doctorDtoResponse;
 
-    public Jour getJour() {
-        return jour;
-    }
 
-    public void setJour(Jour jour) {
-        this.jour = jour;
-    }
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
